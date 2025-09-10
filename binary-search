@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int binarySearch(int arr[], int size, int target) {
+    int low = 0;
+    int high = size - 1;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+
+        if (arr[mid] == target)
+            return mid;
+        else if (arr[mid] < target)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int array[] = {22, 32, 37, 40, 45, 48, 52, 72, 92, 100};
+    int size = sizeof(array) / sizeof(array[0]);  
+    int target = 32;                              
+
+    int result = binarySearch(array, size, target);
+    if (result != -1)
+        cout << "Item " << target << " found at index " << result << endl;
+    else
+        cout << "Item not found." << endl;
+
+    return 0;
+}
